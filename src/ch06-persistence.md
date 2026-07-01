@@ -10,7 +10,7 @@ Dans ce chapitre, nous construisons le module `persistence` qui :
 - Les stocke dans les **bons répertoires système** selon la plateforme
 - Prépare l'infrastructure pour les deux drapeaux du chapitre suivant
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 1 h 30 à 2 h
 - Livrable : une sauvegarde locale robuste, multi-plateforme

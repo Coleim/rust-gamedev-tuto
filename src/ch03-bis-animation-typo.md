@@ -4,7 +4,7 @@ L'intro n'est pas juste du dialogue : c'est une **première impression** visuell
 Ce chapitre ajoute de la **vie** aux yeux (animations fluides) et du **style** au texte
 (polices cyberpunk, contours, effets lumineux).
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 1 h à 1 h 30
 - Livrable : une intro plus premium, visuellement différenciante

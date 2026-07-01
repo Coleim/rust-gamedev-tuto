@@ -7,7 +7,7 @@ Nous allons afficher deux **yeux numériques** (sprites) qui clignotent et
 affichent un dialogue ligne par ligne, comme si une entité vous observait
 et vous prépare au défi qui vous attend.
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 1 h 30 à 2 h
 - Livrable : une scène d'introduction narrative, jouable et réutilisable

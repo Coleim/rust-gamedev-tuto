@@ -7,7 +7,7 @@ Un jeu est naturellement découpé en **états** (intro, jeu en cours, victoire�
 Modéliser ces états explicitement avec une `enum` Rust est la façon la plus simple
 et la plus robuste de gérer la complexité.
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 1 h à 1 h 30
 - Livrable : une machine à états claire et extensible

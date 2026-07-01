@@ -6,7 +6,7 @@ Dans ce premier chapitre, nous créons le projet Rust, ajoutons Macroquad comme
 dépendance, et lançons une première fenêtre. Simple, mais c'est le fondement
 sur lequel tout le reste s'appuiera.
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 45 à 60 minutes
 - Livrable : un projet Rust/Macroquad compilable sur votre machine

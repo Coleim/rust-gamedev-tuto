@@ -5,7 +5,7 @@
 Le jeu de base est complet. Ce chapitre pose les fondations pour les modifieurs
 sans implémenter leur logique complète. Les bases seront là pour des extensions futures.
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 1 h
 - Livrable : une architecture d'extension propre pour le post-lancement

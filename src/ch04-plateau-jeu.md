@@ -6,7 +6,7 @@ L'intro est posée. Il est temps de construire le **cœur du jeu** :
 un plateau avec 9 coffres disposés en grille 3 × 3. Le joueur devra en
 choisir 3 pour tenter d'atteindre le score cible.
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 2 h
 - Livrable : un gameplay principal fonctionnel et testable

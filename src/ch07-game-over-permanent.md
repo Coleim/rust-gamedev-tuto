@@ -7,7 +7,7 @@ une mécanique unique : **une fois en Game Over, le joueur ne peut plus jamais
 rejouer, même en réinstallant le jeu**, à moins de comprendre comment
 réinitialiser la sauvegarde.
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 2 h
 - Livrable : une mécanique signature mémorable

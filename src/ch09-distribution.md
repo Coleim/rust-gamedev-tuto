@@ -8,7 +8,7 @@ Le jeu est prêt. Dans ce chapitre, nous passons en mode publication technique :
 - présentation du projet
 - checklist finale de diffusion
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 2 h à 3 h
 - Livrable : une chaîne de release claire et réutilisable

@@ -3,7 +3,7 @@
 Jusqu'à présent, nos coffres changent d'état instantanément : fermé → ouvert.
 C'est fonctionnel, mais encore peu abouti visuellement.
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 1 h à 1 h 30
 - Livrable : des animations lisibles qui augmentent la qualité perçue

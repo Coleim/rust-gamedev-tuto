@@ -6,7 +6,7 @@ La mécanique de jeu est posée. Nous allons maintenant peaufiner
 le **système de scoring**, afficher les écrans de résultat, et préparer
 le terrain pour la sauvegarde.
 
-## Valeur pro de ce chapitre
+## Objectifs du chapitre
 
 - Durée estimée : 1 h 30
 - Livrable : des écrans de résultat propres et une boucle de rejouabilité
