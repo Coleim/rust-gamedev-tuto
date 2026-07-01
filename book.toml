@@ -1,0 +1,17 @@
+[book]
+title = "Créer un jeu en Rust avec Macroquad, étape par étape"
+authors = ["Tutoriel Macroquad FR"]
+description = "Tutoriel premium en français pour débutants en game dev ayant déjà codé : créez, distribuez et préparez la commercialisation d'un jeu 2D Rust/Macroquad."
+language = "fr"
+src = "src"
+
+[output.html]
+no-section-label = false
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.playground]
+editable = true
+copy-js = true
