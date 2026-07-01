@@ -26,9 +26,11 @@ Avant de coder, esquissons ce que nous voulons :
 - Explication claire : il faut atteindre un **score cible**
 - Quand le dialogue est terminé → transition vers `GameState::Playing`
 
-> **Note :** Les yeux et le background sont maintenant des sprites plutôt que
-> des formes géométriques. Cela crée une meilleure cohérence visuelle avec
-> le jeu principal et l'écran de victoire.
+```admonish note title="Note"
+Les yeux et le background sont maintenant des sprites plutôt que
+des formes géométriques. Cela crée une meilleure cohérence visuelle avec
+le jeu principal et l'écran de victoire.
+```
 
 ---
 
@@ -242,9 +244,11 @@ GameState::Intro => {
 }
 ```
 
-> Notez que nous **réinitialisons** `IntroScene` quand l'intro se termine,
-> afin que la prochaine fois que vous y revenez (ex. : après une victoire)
-> tout recommence depuis le début. DRY : une seule `IntroScene`, réutilisée.
+```admonish note title="Comportement"
+Nous **réinitialisons** `IntroScene` quand l'intro se termine,
+afin que la prochaine fois que vous y revenez (ex. : après une victoire)
+tout recommence depuis le début. DRY : une seule `IntroScene`, réutilisée.
+```
 
 ---
 
@@ -329,41 +333,36 @@ chest-quest/
 
 ---
 
-## Quiz
+## Défis
 
-**1.** Pourquoi la paupière est-elle un rectangle de la même couleur que le fond
-plutôt qu'un rectangle noir ?
+```admonish note title="Défi 1"
+Expliquez pourquoi la paupière est dessinée avec la couleur du fond plutôt qu'en noir.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish note title="Défi 2"
+Décrivez le rôle de `click_cooldown` dans `IntroScene`.
+```
 
-Pour simuler le clignement sans sprite ni masque complexe. Le rectangle
-"efface" visuellement la partie de l'œil qu'il recouvre en se fondant dans
-le fond (KISS).
+```admonish note title="Défi 3"
+Que risque-t-on si `screen_width()` est évalué avant la création effective de la fenêtre ?
+```
 
-</details>
+## Corrections
 
-**2.** À quoi sert `click_cooldown` dans `IntroScene` ?
+```admonish example title="Correction 1"
+Utiliser la couleur du fond permet de simuler un clignement simple : la paupière
+"efface" visuellement le haut de l'œil sans sprite supplémentaire.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish example title="Correction 2"
+`click_cooldown` évite les doubles clics trop rapides qui sautent plusieurs lignes
+de dialogue d'un coup. Il impose un délai minimal entre deux avancées.
+```
 
-À éviter qu'un seul clic rapide saute plusieurs lignes de dialogue à la fois.
-On impose un délai minimum de 0.3 s entre deux avancées.
-
-</details>
-
-**3.** Que se passe-t-il si `screen_width()` est appelé dans `Eye::new()` avant
-que la fenêtre soit créée ?
-
-<details>
-<summary>Réponse</summary>
-
-Macroquad peut retourner 0 ou une valeur incorrecte si la fenêtre n'est pas encore
-initialisée. C'est pourquoi `IntroScene::new()` doit être appelé dans `main`,
-après le chargement des textures et avant la boucle de jeu.
-
-</details>
+```admonish example title="Correction 3"
+Avant initialisation de la fenêtre, `screen_width()`/`screen_height()` peuvent
+renvoyer des valeurs incorrectes. Il faut créer `IntroScene` après l'init de `main`.
+```
 
 ---
 

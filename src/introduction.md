@@ -14,21 +14,11 @@ chapitre par chapitre, chaque étape ajoutant une nouvelle brique à l'édifice.
 
 ## Pour qui est ce tutoriel ?
 
-- Développeurs débutants en jeu vidéo ayant déjà pratiqué la programmation
-- Profils reconversion, étudiants, autodidactes, développeurs web/logiciel
-- Public francophone souhaitant un parcours concret, sans jargon inutile
+Ce tutoriel s'adresse aux développeurs débutants en jeu vidéo ayant déjà pratiqué la programmation.
 
-### Ce tutoriel n'est pas
+Il ne s'agit pas d'une formation "zéro code", ni d'un cours avancé sur l'optimisation moteur/ECS/rendu 3D.
 
-- Une formation "zéro code" pour débuter la programmation
-- Un cours avancé sur l'optimisation moteur/ECS/rendu 3D
-- Une promesse de résultat professionnel immédiat
-
-### Résultat en 10 à 14 heures
-
-À la fin du parcours principal `01 → 02 → 03 → 04 → 05 → 06 → 07 → 09`,
-vous saurez produire un jeu 2D jouable, packagé, prêt à être distribué
-en version desktop et web.
+À la fin du parcours principal (10 à 14 heures), vous saurez produire un jeu 2D jouable, packagé, et prêt à être distribué en version desktop et web.
 
 ### Ce que vous saurez faire
 
@@ -48,8 +38,8 @@ en version desktop et web.
 
 - Un projet Rust/Macroquad jouable avec une architecture lisible
 - Une build desktop et une build web reproductibles
-- Une base de portfolio crédible pour un premier projet game dev
-- Une compréhension concrète du cycle "coder -> tester -> packager -> publier"
+- Un premier projet game dev complet et présentable
+- Une version distribuable du jeu, prête à être partagée
 
 ---
 
@@ -59,11 +49,9 @@ en version desktop et web.
 
 1. **Scène d'intro** - Deux yeux numériques animés vous accueillent et vous parlent.
 2. **Plateau de jeu** - Un fond immersif avec une grille de 9 coffres mystérieux.
-3. **Sélection** - Le joueur choisit 3 coffres parmi les 9. Chaque coffre cache un
-   nombre de points différent.
+3. **Sélection** - Le joueur choisit 3 coffres parmi les 9. Chaque coffre cache un nombre de points différent.
 4. **Objectif** - Atteindre le score cible pour gagner. Sinon, c'est le **Game Over**.
-5. **Mécanique unique** - Une fois en Game Over, le joueur ne peut **plus jamais jouer**
-   sur ce PC… à moins de découvrir comment réinitialiser la sauvegarde.
+5. **Mécanique unique** - Une fois en Game Over, le joueur ne peut **plus jamais jouer** sur ce PC… à moins de découvrir comment réinitialiser la sauvegarde.
 6. **Modifieurs** *(extension future)* - Des bonus déblocables qui changent les règles.
 
 ---
@@ -72,33 +60,6 @@ en version desktop et web.
 
 Nous construisons le jeu étape par étape, en ajoutant uniquement ce qui est
 nécessaire pour cette partie. L'architecture reste facile à comprendre et à modifier.
-
-### Parcours recommandé pour débuter
-
-Si vous découvrez Rust ou le dev jeu vidéo, suivez d'abord ce chemin :
-
-`01 → 02 → 03 → 04 → 05 → 06 → 07 → 09`
-
-Les chapitres optionnels portent sur l'animation de l'intro,
-les animations de coffres et les modifieurs.
-
----
-
-## Structure finale du code
-
-À la fin du tutoriel, le projet aura cette organisation :
-
-```
-chest-quest/
-├── Cargo.toml
-└── src/
-    ├── main.rs          ← boucle principale + état global
-    ├── intro.rs         ← scène d'intro (yeux, dialogue)
-    ├── game.rs          ← logique de jeu (coffres, score)
-    ├── persistence.rs   ← sauvegarde, les deux drapeaux
-    ├── ui.rs            ← fonctions de dessin réutilisables
-    └── modifiers.rs     ← (chapitre 8) système de modifieurs
-```
 
 ---
 
@@ -113,9 +74,11 @@ Avant de commencer, assurez-vous d'avoir :
 Niveau conseillé : vous êtes capable de lire et modifier un petit programme Rust,
 mais vous n'avez pas encore livré de jeu complet.
 
-> **Pas de panique** si vous n'êtes pas expert Rust. Le code de ce tutoriel
-> utilise uniquement des concepts fondamentaux. Pour aller plus loin, consultez
-> [Le Livre Rust](https://doc.rust-lang.org/book/) (gratuit en ligne).
+```admonish note title="Pas de panique"
+Si vous n'êtes pas expert Rust, pas de problème : le code de ce tutoriel
+utilise uniquement des concepts fondamentaux. Pour aller plus loin, consultez
+[Le Livre Rust](https://doc.rust-lang.org/book/) (gratuit en ligne).
+```
 
 ---
 
@@ -129,7 +92,19 @@ Ses atouts principaux :
 - **Compilation rapide** - très peu de dépendances
 - **Idéale pour apprendre** - pas besoin de comprendre ECS ou de gérer un moteur complet
 
-Ce tutoriel cible Macroquad **version 0.4**.
+```admonish info title="Pour aller plus loin sur Macroquad"
+Sur le [site officiel de Macroquad](https://macroquad.rs), vous trouverez
+des [exemples](https://macroquad.rs/examples/) montrant le fonctionnement
+de différentes fonctionnalités,
+des [articles](https://macroquad.rs/articles),
+ainsi que la [documentation complète de l'API](https://docs.rs/macroquad/latest/macroquad/).
+```
+
+```admonish note title="Version de Macroquad"
+Ce tutoriel est écrit pour Macroquad **version 0.4**.
+Il peut nécessiter des ajustements avec de futures versions,
+car Macroquad évolue activement.
+```
 
 ---
 
@@ -146,7 +121,9 @@ Chaque chapitre :
 Chaque chapitre contient un code **complet pour son objectif**.
 Le parcours recommandé reste progressif : chaque étape s'appuie sur la précédente.
 
-> Le code source complet du jeu final est disponible à la fin du tutoriel.
+```admonish info title="Code source complet"
+Le code source complet du jeu final est disponible à la fin du tutoriel.
+```
 
 
 Bonne lecture et bon développement.

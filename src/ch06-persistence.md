@@ -45,8 +45,10 @@ SaveData
 └── game_over_flag  : bool, true = le joueur a perdu définitivement
 ```
 
-> Nous sauvegardons uniquement ce dont le jeu a besoin : les meilleurs scores,
-> le nombre de parties, et le drapeau game-over permanent.
+```admonish info title="Portée de la sauvegarde"
+Nous sauvegardons uniquement ce dont le jeu a besoin : les meilleurs scores,
+le nombre de parties, et le drapeau game-over permanent.
+```
 
 ---
 
@@ -249,37 +251,37 @@ chest-quest/
 
 ---
 
-## Quiz
+## Défis
 
-**1.** Pourquoi `serde_json::to_string_pretty` plutôt que `to_string` ?
+```admonish note title="Défi 1"
+Expliquez pourquoi `serde_json::to_string_pretty` est utilisé ici au lieu de
+`to_string`.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish note title="Défi 2"
+Que doit retourner `load_save()` au premier lancement (fichier absent) ?
+```
 
-Pour que le fichier JSON soit lisible par un humain. C'est aussi intentionnel
-pour le Flag 2 : le joueur doit pouvoir trouver et comprendre le fichier.
+```admonish note title="Défi 3"
+Pourquoi `sort_unstable_by` est un bon choix pour trier une liste de scores ?
+```
 
-</details>
+## Corrections
 
-**2.** Que retourne `load_save()` si le fichier est absent (premier lancement) ?
+```admonish example title="Correction 1"
+Le JSON pretty est lisible par un humain, pratique pour déboguer et comprendre
+l'état sauvegardé.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish example title="Correction 2"
+`load_save()` retourne `SaveData::default()` : score vide, `total_runs = 0`,
+`game_over_flag = false`.
+```
 
-`SaveData::default()`, une sauvegarde vierge avec `high_scores` vide,
-`total_runs = 0` et `game_over_flag = false`.
-
-</details>
-
-**3.** Pourquoi `sort_unstable_by` plutôt que `sort_by` dans `record_score` ?
-
-<details>
-<summary>Réponse</summary>
-
-`sort_unstable` est plus rapide en moyenne car il n'a pas besoin de préserver
-l'ordre des éléments égaux. Pour une liste de scores entiers, c'est préférable.
-
-</details>
+```admonish example title="Correction 3"
+`sort_unstable_by` est souvent plus rapide car il n'a pas besoin de conserver
+l'ordre des éléments égaux, ce qui convient bien à des scores.
+```
 
 ---
 
@@ -288,5 +290,7 @@ l'ordre des éléments égaux. Pour une liste de scores entiers, c'est préféra
 Gérez proprement les erreurs d'écriture en affichant un message à l'écran
 (en overlay) pendant 3 secondes si `write_save` retourne une `Err`.
 
-> **Indice :** Ajoutez un `Option<(String, f32)>` dans l'état global pour
-> stocker `(message, temps_restant)` et dessinez-le dans la boucle principale.
+```admonish tip title="Indice"
+Ajoutez un `Option<(String, f32)>` dans l'état global pour
+stocker `(message, temps_restant)` et dessinez-le dans la boucle principale.
+```

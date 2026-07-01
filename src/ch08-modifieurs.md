@@ -201,8 +201,10 @@ pub struct SaveData {
 }
 ```
 
-> `#[serde(default)]` rend le champ optionnel : les anciennes sauvegardes
-> sans ce champ chargeront sans erreur, avec un inventaire vide.
+```admonish note title="Rétrocompatibilité"
+`#[serde(default)]` rend le champ optionnel : les anciennes sauvegardes
+sans ce champ chargeront sans erreur, avec un inventaire vide.
+```
 
 ---
 
@@ -295,41 +297,36 @@ L'implémentation complète de l'UI d'inventaire est laissée comme extension.
 
 ---
 
-## Quiz
+## Défis
 
-**1.** Pourquoi `uses_left: Option<u32>` plutôt qu'un booléen `is_permanent` ?
+```admonish note title="Défi 1"
+Pourquoi `uses_left: Option<u32>` est-il plus adapté qu'un simple booléen
+`is_permanent` ?
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish note title="Défi 2"
+Expliquez le rôle de `#[serde(default)]` sur `inventory`.
+```
 
-`Option<u32>` est plus expressif : `None` = permanent, `Some(n)` = n utilisations
-restantes. On peut ainsi avoir des modifieurs à 3 utilisations, à 1 utilisation,
-ou illimités, avec la même structure.
+```admonish note title="Défi 3"
+Si 3 modifieurs `DoublePoints` sont actifs, quel multiplicateur final obtient-on ?
+```
 
-</details>
+## Corrections
 
-**2.** Pourquoi `#[serde(default)]` sur le champ `inventory` ?
+```admonish example title="Correction 1"
+`Option<u32>` encode plusieurs cas : `None` (illimité), `Some(n)` (charges restantes).
+C'est plus expressif et extensible qu'un booléen.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish example title="Correction 2"
+Cela garantit la rétrocompatibilité des anciennes sauvegardes qui n'ont pas
+encore le champ `inventory`.
+```
 
-Pour la rétrocompatibilité : les sauvegardes créées avant l'ajout des modifieurs
-(sans ce champ JSON) seront désérialisées sans erreur. `Default::default()`
-sera utilisé pour ce champ manquant.
-
-</details>
-
-**3.** `GameParams::from_inventory` accumule les effets de plusieurs `DoublePoints`.
-Est-ce voulu ? Quel serait le comportement avec 3 `DoublePoints` actifs ?
-
-<details>
-<summary>Réponse</summary>
-
-Oui, c'est voulu (chaque `DoublePoints` multiplie par 2). Avec 3 `DoublePoints`,
-`score_multiplier = 1.0 * 2.0 * 2.0 * 2.0 = 8.0`. Le jeu doit s'assurer
-de garder des bornes raisonnables (ex. : `score_multiplier.min(4.0)`).
-
-</details>
+```admonish example title="Correction 3"
+Le multiplicateur vaut `8.0` (`1 * 2 * 2 * 2`).
+```
 
 ---
 

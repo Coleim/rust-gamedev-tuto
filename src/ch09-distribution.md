@@ -83,8 +83,10 @@ web/
 </html>
 ```
 
-> Conseil : conservez aussi la somme SHA-256 du fichier `mq_js_bundle.js`
-> dans votre dépôt (`web/vendor/SHA256SUMS.txt`) pour tracer son intégrité.
+```admonish tip title="Conseil"
+Conservez aussi la somme SHA-256 du fichier `mq_js_bundle.js`
+dans votre dépôt (`web/vendor/SHA256SUMS.txt`) pour tracer son intégrité.
+```
 
 ### 3) Pipeline reproductible local (desktop + web)
 
@@ -294,37 +296,36 @@ Checklist rapide :
 
 ---
 
-## Quiz
+## Défis
 
-**1.** Pourquoi versionner `mq_js_bundle.js` localement ?
+```admonish note title="Défi 1"
+Expliquez pourquoi `mq_js_bundle.js` doit être versionné localement.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish note title="Défi 2"
+Pourquoi verrouiller la version de Rust dans le projet ?
+```
 
-Pour éviter une dépendance critique à un service tiers externe qui peut changer,
-être indisponible ou casser la compatibilité.
+```admonish note title="Défi 3"
+Pourquoi formaliser une checklist de diffusion, même pour un petit projet ?
+```
 
-</details>
+## Corrections
 
-**2.** Pourquoi verrouiller la version de Rust ?
+```admonish example title="Correction 1"
+Pour éviter une dépendance critique à un service tiers qui peut changer,
+disparaître ou casser la compatibilité sans prévenir.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish example title="Correction 2"
+Pour garantir des builds reproductibles entre local et CI,
+et réduire les écarts liés aux versions de toolchain.
+```
 
-Pour reproduire exactement les builds localement et en CI, et limiter les écarts
-liés aux changements de toolchain.
-
-</details>
-
-**3.** Pourquoi documenter une checklist de diffusion ?
-
-<details>
-<summary>Réponse</summary>
-
-Parce qu'une checklist évite les oublis de dernière minute et rend la publication
-répétable, même plusieurs semaines après.
-
-</details>
+```admonish example title="Correction 3"
+Une checklist réduit les oublis et rend la publication répétable,
+même après une longue pause.
+```
 
 ---
 

@@ -105,9 +105,11 @@ Référez-vous au chapitre 9 et à l'annexe pour la checklist de diffusion.
 Le code source intégral du jeu - tel qu'il est à la fin du chapitre 7 -
 est reproduit ci-dessous pour référence.
 
-> Note de cohérence : la version ci-dessous inclut aussi `mod modifiers;`
-> (chapitre 8). Si vous suivez uniquement le parcours de base
-> `01 → 02 → 03 → 04 → 05 → 06 → 07 → 09`, retirez cette ligne.
+```admonish note title="Note de cohérence"
+La version ci-dessous inclut aussi `mod modifiers;` (chapitre 8).
+Si vous suivez uniquement le parcours de base
+`01 → 02 → 03 → 04 → 05 → 06 → 07 → 09`, retirez cette ligne.
+```
 
 <details>
 <summary>src/main.rs - version finale</summary>

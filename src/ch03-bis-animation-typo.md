@@ -10,7 +10,9 @@ Ce chapitre ajoute de la **vie** aux yeux (animations fluides) et du **style** a
 - Livrable : une intro plus premium, visuellement différenciante
 - Compétence validée : renforcer la direction artistique d'un jeu indépendant
 
-> **Concept** : Bonne typographie + animations simples = immersion immédiate.
+```admonish info title="Concept"
+Bonne typographie + animations simples = immersion immédiate.
+```
 
 ---
 
@@ -262,8 +264,10 @@ assets/
 │   └── cyberspace-monospace.ttf   ← police cyberpunk (optionnel)
 ```
 
-> **Sources gratuites** : Google Fonts, DaFont (recherchez "cyberpunk", "pixel"),
-> itch.io font packs.
+```admonish info title="Sources gratuites"
+Google Fonts, DaFont (recherchez "cyberpunk", "pixel"),
+itch.io font packs.
+```
 
 ### Code, Texte avec contours et glow
 
@@ -567,5 +571,7 @@ Combinez les deux chapitre précédents (4.5 animations coffres + 3.5 animations
 à `GameState::Playing`, les yeux **ferment progressivement** (fade out sur 1s)
 pendant que la caméra **zoom** sur le plateau de jeu (transition de 30% à 100% de zoom).
 
-> **Indice :** Ajoutez un enum `TransitionState` et une durée d'animation.
-> Utilisez `lerp(from, to, t)` avec `t = elapsed_time / total_duration`.
+```admonish tip title="Indice"
+Ajoutez un enum `TransitionState` et une durée d'animation.
+Utilisez `lerp(from, to, t)` avec `t = elapsed_time / total_duration`.
+```

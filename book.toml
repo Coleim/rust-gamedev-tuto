@@ -7,6 +7,7 @@ src = "src"
 
 [output.html]
 no-section-label = false
+additional-css = ["./mdbook-admonish.css"]
 
 [output.html.fold]
 enable = true
@@ -15,3 +16,7 @@ level = 1
 [output.html.playground]
 editable = true
 copy-js = true
+
+[preprocessor.admonish]
+command = "mdbook-admonish"
+assets_version = "3.1.0" # do not edit: managed by `mdbook-admonish install`

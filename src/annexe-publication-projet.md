@@ -3,7 +3,9 @@
 Cette annexe regroupe des bonnes pratiques pour diffuser votre projet de façon claire,
 propre et pédagogique.
 
-> Objectif : vous aider à partager votre travail, obtenir des retours, et progresser.
+```admonish info title="Objectif"
+Vous aider à partager votre travail, obtenir des retours, et progresser.
+```
 
 ---
 

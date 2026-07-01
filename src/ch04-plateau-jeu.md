@@ -44,9 +44,11 @@ Un coffre peut être dans quatre états visuels :
 | `Selected` | Sprite + contour de sélection (sélectionné en attente) |
 | `Revealed` | Sprite ouvert + affichage du score |
 
-> Le contour (`texture_border`) est un sprite semi-transparent que vous dessinez
-> par-dessus le coffre pour indiquer le survol ou la sélection. Alternativement,
-> les quatre états pourraient avoir chacun leur propre sprite complet.
+```admonish info title="À propos du contour"
+Le contour (`texture_border`) est un sprite semi-transparent que vous dessinez
+par-dessus le coffre pour indiquer le survol ou la sélection. Alternativement,
+les quatre états pourraient avoir chacun leur propre sprite complet.
+```
 
 ---
 
@@ -433,39 +435,38 @@ chest-quest/
 
 ---
 
-## Quiz
+## Défis
 
-**1.** Pourquoi `Rect::contains` est-elle préférable à une vérification manuelle
-des coordonnées ?
+```admonish note title="Défi 1"
+Expliquez pourquoi `Rect::contains` est préférable à des comparaisons manuelles
+de coordonnées dans ce contexte.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish note title="Défi 2"
+Décrivez précisément ce qu'il se passe si le joueur clique après avoir déjà
+sélectionné 3 coffres.
+```
 
-Lisibilité, moins de risque d'erreur de borne, et DRY : la même logique est
-réutilisée pour tous les coffres sans répétition.
+```admonish note title="Défi 3"
+Justifiez pourquoi `board = GameBoard::new()` est exécuté avant la transition d'état.
+```
 
-</details>
+## Corrections
 
-**2.** Que se passe-t-il si le joueur clique après avoir déjà sélectionné 3 coffres ?
+```admonish example title="Correction 1"
+`Rect::contains` améliore la lisibilité, réduit les erreurs de bornes,
+et évite de dupliquer des conditions sur tous les coffres.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish example title="Correction 2"
+Le clic est ignoré : `handle_click` sort immédiatement quand
+`selected_count >= CHESTS_TO_OPEN`.
+```
 
-`handle_click` retourne immédiatement grâce à `if self.selected_count >= CHESTS_TO_OPEN { return; }`.
-Le clic est ignoré.
-
-</details>
-
-**3.** Pourquoi `board = GameBoard::new()` est-il appelé avant la transition d'état
-(plutôt qu'après) ?
-
-<details>
-<summary>Réponse</summary>
-
-Pour que le prochain passage dans `GameState::Playing` utilise un plateau fraîchement
-initialisé. Si vous réinitialisiez après, vous liriez encore les données de l'ancienne partie.
-
-</details>
+```admonish example title="Correction 3"
+Le nouveau plateau doit être prêt avant d'entrer à nouveau dans `Playing`.
+Sinon, l'ancienne partie risque d'être relue une frame de trop.
+```
 
 ---
 
@@ -475,5 +476,7 @@ Ajoutez un effet de **survol progressif** : au lieu de changer instantanément
 de couleur, le contour du coffre devient progressivement plus lumineux
 quand la souris le survole (interpolation linéaire sur 0.15 s).
 
-> **Indice :** Ajoutez un champ `hover_t: f32` dans `Chest` et utilisez
-> `get_frame_time()` + `lerp` (ou interpolation manuelle).
+```admonish tip title="Indice"
+Ajoutez un champ `hover_t: f32` dans `Chest` et utilisez
+`get_frame_time()` + `lerp` (ou interpolation manuelle).
+```

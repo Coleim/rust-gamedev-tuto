@@ -42,10 +42,12 @@ Un second fichier, stocké dans un emplacement moins évident, avec :
 
 **Emplacement :** `{cache_dir}/.sys/{hash_machine}/state`
 
-> **Note sécurité :** Cette approche est de la **sécurité par obscurcissement**.
-> Elle n'est pas infaillible (rien ne l'est côté client), mais elle est
-> suffisante pour un mini-puzzle de jeu. Ne l'utilisez pas pour protéger
-> des données sensibles réelles.
+```admonish warning title="Note sécurité"
+Cette approche est de la **sécurité par obscurcissement**.
+Elle n'est pas infaillible (rien ne l'est côté client), mais elle est
+suffisante pour un mini-puzzle de jeu. Ne l'utilisez pas pour protéger
+des données sensibles réelles.
+```
 
 ---
 
@@ -346,8 +348,10 @@ GameState::GameOver => {
 }
 ```
 
-> À partir de maintenant, perdre une partie = **fin définitive** (sauf à
-> trouver les deux fichiers).
+```admonish info title="Comportement attendu"
+À partir de maintenant, perdre une partie = **fin définitive**
+(sauf à trouver les deux fichiers).
+```
 
 ---
 
@@ -367,8 +371,10 @@ Voici l'expérience du joueur :
 8. Rend le fichier modifiable puis le supprime → relance → peut rejouer !
 ```
 
-> Ce puzzle est intentionnellement **progressif**. Le joueur qui cherche
-> sérieusement finira par trouver. C'est de la conception de jeu, pas de la sécurité.
+```admonish note title="Intention de design"
+Ce puzzle est intentionnellement **progressif**. Le joueur qui cherche
+sérieusement finira par trouver. C'est de la conception de jeu, pas de la sécurité.
+```
 
 ---
 
@@ -449,42 +455,38 @@ puzzle garde son sens.
 
 ---
 
-## Quiz
+## Défis
 
-**1.** Pourquoi le contenu du Flag 1 est-il encodé en Base64 après le XOR ?
+```admonish note title="Défi 1"
+Pourquoi encoder le Flag 1 en Base64 après XOR, au lieu de stocker directement
+les octets XORés ?
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish note title="Défi 2"
+Que se passe-t-il si `machine_identifier()` change sur la même machine
+(exemple : hostname modifié) ?
+```
 
-Les octets XORés peuvent contenir des valeurs arbitraires (y compris des
-caractères non imprimables). Base64 les convertit en ASCII pur, lisible
-et stockable dans n'importe quel système de fichiers.
+```admonish note title="Défi 3"
+Expliquez pourquoi `seal_game_over` écrit d'abord le Flag 2 puis le Flag 1.
+```
 
-</details>
+## Corrections
 
-**2.** Que se passe-t-il si `machine_identifier()` retourne des valeurs
-différentes sur le même PC (ex. : hostname changé) ?
+```admonish example title="Correction 1"
+Les octets XORés peuvent être non imprimables. Base64 produit de l'ASCII,
+facile à stocker et manipuler dans un fichier texte.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish example title="Correction 2"
+Le chemin du Flag 1 change, donc le drapeau peut devenir introuvable.
+Le jeu peut alors croire qu'il n'y a pas de blocage permanent.
+```
 
-Le Flag 1 serait introuvable (chemin différent) et le jeu penserait qu'il
-n'y a pas de game over permanent. C'est une limite de cette approche.
-Pour un vrai jeu, vous utiliseriez un identifiant matériel plus stable (adresse MAC,
-UUID disque), mais pour un mini-puzzle, le hostname suffit.
-
-</details>
-
-**3.** Pourquoi `seal_game_over` écrit-il d'abord le Flag 2, puis le Flag 1 ?
-
-<details>
-<summary>Réponse</summary>
-
-Si l'écriture du Flag 1 échoue (permissions, disque plein), le Flag 2 est
-déjà en place. Au prochain démarrage, `check_startup` détectera au moins
-le Flag 2. L'ordre garantit un état cohérent même en cas d'erreur partielle.
-
-</details>
+```admonish example title="Correction 3"
+Si le Flag 1 échoue à l'écriture, le Flag 2 existe déjà. Cet ordre réduit
+les états incohérents en cas d'erreur partielle.
+```
 
 ---
 
@@ -498,6 +500,8 @@ dans les préférences système de l'OS.
 - **Linux :** Créer une entrée dans `~/.config/chest-quest/.pref`
 - **Windows :** Écrire dans la registre via une clé `HKCU\Software\ChestQuest`
 
-> Cette troisième couche est laissée comme exercice avancé.
-> Elle illustre que vous pouvez multiplier les emplacements pour rendre
-> la réinitialisation encore plus difficile.
+```admonish note title="Exercice avancé"
+Cette troisième couche est laissée comme exercice avancé.
+Elle illustre que vous pouvez multiplier les emplacements pour rendre
+la réinitialisation encore plus difficile.
+```

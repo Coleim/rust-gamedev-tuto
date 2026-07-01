@@ -234,8 +234,10 @@ GameState::GameOver => {
 }
 ```
 
-> **Astuce :** `Option::get_or_insert_with` crée l'écran la première fois
-> et le réutilise ensuite, pas de re-création à chaque frame.
+```admonish tip title="Astuce"
+`Option::get_or_insert_with` crée l'écran la première fois
+et le réutilise ensuite, pas de re-création à chaque frame.
+```
 
 ---
 
@@ -280,38 +282,36 @@ Playing  ──── 3 coffres ouverts, score >= 80 ──►  Win ──► In
 
 ---
 
-## Quiz
+## Défis
 
-**1.** Pourquoi `permanent: bool` dans `GameOverScreen` plutôt que deux structs séparées ?
+```admonish note title="Défi 1"
+Expliquez le choix de `permanent: bool` dans `GameOverScreen` plutôt que
+de créer deux structs différentes.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish note title="Défi 2"
+`draw_text_with_alpha` est-elle indispensable ? Décrivez son intérêt réel.
+```
 
-Les deux écrans sont visuellement très proches, seul le message et la possibilité
-de continuer diffèrent. Une seule struct avec un drapeau suffit pour l'instant.
+```admonish note title="Défi 3"
+Déduisez la valeur de `board.total_score` si aucun coffre n'a été ouvert.
+```
 
-</details>
+## Corrections
 
-**2.** `draw_text_with_alpha` est-elle nécessaire ? Ne pourrait-on pas modifier
-directement `color.a` ?
+```admonish example title="Correction 1"
+Les deux écrans partagent presque tout. Un booléen garde l'implémentation simple
+tant que seules quelques variations (texte/comportement) changent.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish example title="Correction 2"
+Elle n'est pas strictement indispensable, mais sert de wrapper DRY pour éviter
+de répéter la conversion alpha en `u8` à chaque appel de dessin.
+```
 
-Si, `color.a` est modifiable. La fonction est un simple wrapper DRY pour éviter
-de répéter le calcul de cast `(color.a * 255.0) as u8` à chaque appel.
-
-</details>
-
-**3.** Que vaut `board.total_score` si le joueur n'a ouvert aucun coffre ?
-
-<details>
-<summary>Réponse</summary>
-
-0, `total_score` est initialisé à 0 dans `GameBoard::new()` et n'est
-incrémenté qu'à chaque ouverture de coffre dans `handle_click`.
-
-</details>
+```admonish example title="Correction 3"
+`board.total_score` vaut `0` tant qu'aucun coffre n'a été ouvert.
+```
 
 ---
 
@@ -321,4 +321,6 @@ Ajoutez un **classement des 3 meilleurs scores** affiché sur l'écran de victoi
 Pour l'instant, stockez la liste dans une `Vec<i32>` en mémoire (la persistance
 arrive au chapitre suivant).
 
-> **Indice :** Passez la liste à `WinScreen::new(final_score, &high_scores)`.
+```admonish tip title="Indice"
+Passez la liste à `WinScreen::new(final_score, &high_scores)`.
+```

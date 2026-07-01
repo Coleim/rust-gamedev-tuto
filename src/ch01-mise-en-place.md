@@ -47,13 +47,13 @@ serde_json = "1"
 dirs       = "5"
 ```
 
-> **Pourquoi ces dépendances ?**
->
-> | Crate | Rôle |
-> |-------|------|
-> | `macroquad` | Rendu 2D, fenêtre, input, son |
-> | `serde` + `serde_json` | Sérialisation des sauvegardes (JSON) |
-> | `dirs` | Chemins système multiplateformes (`~/Library/…`, `~/.config/…`) |
+```admonish info title="Pourquoi ces dépendances ?"
+| Crate | Rôle |
+|-------|------|
+| `macroquad` | Rendu 2D, fenêtre, input, son |
+| `serde` + `serde_json` | Sérialisation des sauvegardes (JSON) |
+| `dirs` | Chemins système multiplateformes (`~/Library/…`, `~/.config/…`) |
+```
 
 ---
 
@@ -141,37 +141,40 @@ chest-quest/
 
 ---
 
-## Quiz
+## Défis
 
-**1.** À quoi sert `next_frame().await` dans la boucle de jeu ?
+```admonish note title="Défi 1"
+Expliquez avec vos mots à quoi sert `next_frame().await` dans la boucle de jeu,
+et ce qui se passerait si on le retirait.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish note title="Défi 2"
+Dans la fonction `window_conf()`, remplacez `..Default::default()` par une écriture
+où vous renseignez explicitement tous les champs nécessaires à votre configuration.
+Puis comparez la lisibilité des deux versions.
+```
 
-Elle attend que Macroquad ait rendu l'image courante et soit prêt pour la suivante.
-Sans elle, la boucle tournerait en permanence sans rien afficher.
+```admonish note title="Défi 3"
+Identifiez la crate qui permet de cibler les bons dossiers système
+(macOS, Linux, Windows) pour les sauvegardes.
+```
 
-</details>
+## Corrections
 
-**2.** Pourquoi utilise-t-il `..Default::default()` dans `Conf` ?
+```admonish example title="Correction 1"
+`next_frame().await` attend le rendu de la frame courante et synchronise la boucle.
+Sans cet appel, la boucle tourne sans pause et le rendu devient incorrect ou inutilisable.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish example title="Correction 2"
+`..Default::default()` est généralement plus lisible ici : vous définissez les champs
+importants et laissez le reste aux valeurs par défaut. Une version explicite complète
+est possible, mais souvent plus verbeuse pour peu de gain.
+```
 
-Pour ne spécifier que les champs qui nous intéressent et laisser tous les autres
-à leur valeur par défaut.
-
-</details>
-
-**3.** Quelle crate nous permettra de trouver le bon dossier de sauvegarde
-selon que le joueur est sur macOS, Windows ou Linux ?
-
-<details>
-<summary>Réponse</summary>
-
-La crate `dirs`, qui expose `dirs::config_dir()`, `dirs::data_dir()`, etc.
-
-</details>
+```admonish example title="Correction 3"
+La crate à utiliser est `dirs` (`dirs::config_dir()`, `dirs::data_dir()`, etc.).
+```
 
 ---
 
@@ -180,5 +183,7 @@ La crate `dirs`, qui expose `dirs::config_dir()`, `dirs::data_dir()`, etc.
 Modifiez la configuration pour que la fenêtre s'ouvre en mode plein écran
 (`fullscreen: true`) et utilisez la couleur `Color::from_hex(0x0d0d1a)`.
 
-> **Indice :** Consultez la documentation de
-> [`Conf`](https://docs.rs/macroquad/latest/macroquad/window/struct.Conf.html).
+```admonish tip title="Indice"
+Consultez la documentation de
+[`Conf`](https://docs.rs/macroquad/latest/macroquad/window/struct.Conf.html).
+```

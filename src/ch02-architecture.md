@@ -39,9 +39,11 @@ Notre jeu possède cinq états distincts :
                                             └──────────────────────┘
 ```
 
-> **Note débutant :** l'état `PermanentGameOver` est un aperçu de la version finale.
-> Dans ce chapitre, concentrez-vous surtout sur `Intro`, `Playing`, `Win` et `GameOver`.
-> Le comportement permanent est implémenté en détail au chapitre 7.
+```admonish note title="Note débutant"
+L'état `PermanentGameOver` est un aperçu de la version finale.
+Dans ce chapitre, concentrez-vous surtout sur `Intro`, `Playing`, `Win` et `GameOver`.
+Le comportement permanent est implémenté en détail au chapitre 7.
+```
 
 ---
 
@@ -218,38 +220,37 @@ chest-quest/
 
 ---
 
-## Quiz
+## Défis
 
-**1.** Quelle garantie offre le `match` exhaustif de Rust pour notre machine à états ?
+```admonish note title="Défi 1"
+Expliquez ce que garantit un `match` exhaustif dans une machine à états Rust.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish note title="Défi 2"
+Justifiez le choix de `Win { final_score: i32 }` plutôt qu'un score global partagé.
+```
 
-Si vous ajoutez une variante à `GameState` sans l'ajouter au `match`,
-le compilateur refuse de compiler. Impossible d'oublier un état.
+```admonish note title="Défi 3"
+Expliquez pourquoi il est utile de conserver `PermanentGameOver` dans l'architecture,
+même avant l'implémentation complète de la persistance.
+```
 
-</details>
+## Corrections
 
-**2.** Pourquoi `Win { final_score: i32 }` plutôt qu'un champ `score` dans une struct globale ?
+```admonish example title="Correction 1"
+Si une nouvelle variante est ajoutée à `GameState` sans être traitée dans le `match`,
+le compilateur refuse de compiler. Vous ne pouvez pas oublier un état par accident.
+```
 
-<details>
-<summary>Réponse</summary>
+```admonish example title="Correction 2"
+`final_score` n'a de sens que dans l'état `Win`. Le mettre dans la variante évite
+des données globales inutiles ou invalides dans les autres états.
+```
 
-Le score de fin n'existe *que* pendant l'état `Win`. L'embarquer dans la variante
-évite d'avoir des données orphelines et invalides dans d'autres états.
-
-</details>
-
-**3.** Pourquoi garder `PermanentGameOver` dès maintenant, même s'il n'est pas encore implémenté ?
-
-<details>
-<summary>Réponse</summary>
-
-Pour préparer la structure finale de la machine à états.
-Cela évite de gros refactors plus tard : vous ajoutez d'abord le squelette,
-puis vous branchez la vraie logique de persistance au chapitre 7.
-
-</details>
+```admonish example title="Correction 3"
+Garder `PermanentGameOver` dès maintenant évite des refactors lourds plus tard.
+Vous posez d'abord la structure, puis vous branchez la logique au chapitre 7.
+```
 
 ---
 
@@ -259,4 +260,6 @@ Ajoutez un état `Paused` qui suspend le jeu quand le joueur appuie sur `Échap`
 et le reprend quand il rappuie. L'état `Paused` doit se souvenir de l'état
 précédent pour y retourner.
 
-> **Indice :** `Paused { previous: Box<GameState> }`, pourquoi `Box` ?
+```admonish tip title="Indice"
+`Paused { previous: Box<GameState> }`, pourquoi `Box` ?
+```

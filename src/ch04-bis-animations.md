@@ -56,9 +56,11 @@ assets/
 └── chest-border.png           ← contour/sélection (optionnel si inclus dans sprites)
 ```
 
-> **Astuce :** Si vos ressources sont limitées, vous pouvez utiliser un
-> **atlas de textures** (une seule image avec plusieurs frames) et découper
-> les régions. Pour simplifier, ce chapitre utilise des fichiers séparés.
+```admonish tip title="Astuce"
+Si vos ressources sont limitées, vous pouvez utiliser un
+**atlas de textures** (une seule image avec plusieurs frames) et découper
+les régions. Pour simplifier, ce chapitre utilise des fichiers séparés.
+```
 
 ---
 
@@ -444,11 +446,12 @@ Ajoutez une animation de "pulse" lors du `Revealed` : le coffre ouvert **pulse**
 (grossit et se réduit légèrement) en boucle. Utilisez `draw_texture_ex` avec
 un `dest_size` qui varie selon `sin(time * frequency)` pour un effet de respiration.
 
-> **Indice :** 
-> ```rust
-> let pulse = 1.0 + 0.1 * sin(self.anim_timer * 6.28);  // sin(2π·t)
-> draw_texture_ex(..., DrawTextureParams {
->     dest_size: Some(vec2(w * pulse, h * pulse)),
->     ...
-> });
-> ```
+```admonish tip title="Indice"
+```rust
+let pulse = 1.0 + 0.1 * sin(self.anim_timer * 6.28);  // sin(2π·t)
+draw_texture_ex(..., DrawTextureParams {
+    dest_size: Some(vec2(w * pulse, h * pulse)),
+    ...
+});
+```
+```
